@@ -163,15 +163,12 @@ These tools help make the calculations inside the network easier to examine.
 I want to be clear about what this project can and cannot demonstrate.
 
 1. **It does not discover exoplanets.** It classifies the recorded discovery method of planets already present in a dataset.
-2. **The classes are imbalanced.** About 89.8% of the dataset belongs to the transit class. Accuracy alone can therefore give a misleading impression of performance.
-3. **The evaluation is not fully independent.** The dashboard samples rows from data that was also used for training. A stronger evaluation needs planets that were never included in training.
-4. **Duplicate measurements may cause leakage.** The dataset contains repeated feature combinations, and the cleaned data does not retain the planet identifiers needed to group all records for the same planet together.
-5. **Feature scaling needs improvement.** Very large values, especially orbital periods, can compress many ordinary values into a very narrow range. Logarithmic scaling may help.
-6. **Missing values can affect learning.** Median imputation is simple, but it can hide differences between measured values and values that were missing.
-7. **The output scores are not calibrated probabilities.** A score of 0.8 should not automatically be interpreted as an 80% chance that the discovery method was transit.
-8. **The model is small.** It has only nine input features and eight hidden neurons. I have not completed a thorough comparison against simpler models or systematically tuned its settings.
-9. **Results can vary between runs.** The initial weights and random data split can change the results.
-10. **The dashboard depends on the correct executable.** The bundled executable is built for Windows. Linux deployments need a compatible build of the C++ helper program; simply finding the file does not guarantee that it can run.
+2. **The evaluation is not fully independent.** The dashboard samples rows from data that was also used for training. A stronger evaluation needs planets that were never included in training.
+3. **Missing values can affect learning.** Median imputation is simple, but it can hide differences between measured values and values that were missing.
+4. **The output scores are not calibrated probabilities.** A score of 0.8 should not automatically be interpreted as an 80% chance that the discovery method was transit.
+5. **The model is small.** It has only nine input features and eight hidden neurons. I have not completed a thorough comparison against simpler models or systematically tuned its settings.
+6. **Results can vary between runs.** The initial weights and random data split can change the results.
+7. **The dashboard depends on the correct executable.** The bundled executable is built for Windows. Linux deployments need a compatible build of the C++ helper program; simply finding the file does not guarantee that it can run.
 
 ## 9. Future Work
 
